@@ -53,7 +53,7 @@ const modelsData = [
     { name: 'KM_BOOTLEG_LEATHER_ARCHER', path: 'models/5.glb', scale: 1 },
     { name: 'KM_BOOTLEG_LEATHER_H', path: 'models/6.glb', scale: 1 },
     { name: 'KM_BOOTLEG_STD_LEATHER', path: 'models/7.glb', scale: 1 },
-    { name: 'G4_BOOTLEG_RICH_JACKET', path: 'models/13.glb', scale: 1 },
+    { name: 'KM_BOOTLEG_STD_LEATHER_HEAVY', path: 'models/71.glb', scale: 1 },
     { name: 'KM_BOOTLEG_SOUTHARMOR', path: 'models/8.glb', scale: 1 },
     { name: 'KM_BOOTLEG_KNIGHT', path: 'models/9.glb', scale: 1 },
     { name: 'KM_BOOTELG_Q_JACKET', path: 'models/10.glb', scale: 1 },
