@@ -1,13 +1,78 @@
-/* Podstawowy reset i styl body */
+/* --- Style Ekranu Ładowania --- */
+#loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #050505;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+    transition: opacity 1s ease;
+}
+
+#loading-screen.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.loading-content {
+    text-align: center;
+    width: 80%;
+    max-width: 500px;
+}
+
+.loading-content h1 {
+    font-size: 2rem;
+    color: #00ffcc;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    margin-bottom: 30px;
+    text-shadow: 0 0 10px #00ffcc, 0 0 20px #00ffcc;
+    animation: pulse 2s infinite;
+}
+
+.progress-bar-container {
+    width: 100%;
+    height: 10px;
+    border: 1px solid #00ffcc;
+    border-radius: 5px;
+    padding: 2px;
+    box-shadow: 0 0 15px rgba(0, 255, 204, 0.5);
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #00ffcc, #00c2ff);
+    border-radius: 3px;
+    transition: width 0.4s ease-out;
+}
+
+#progress-text {
+    margin-top: 15px;
+    font-size: 1.2rem;
+    color: #ccc;
+    letter-spacing: 2px;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.7; }
+    50% { opacity: 1; }
+    100% { opacity: 0.7; }
+}
+
+/* --- Pozostałe Style --- */
 body {
     margin: 0;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background-color: #111;
     color: white;
-    overflow: hidden; /* Ukrywamy paski przewijania */
+    overflow: hidden;
 }
 
-/* Płótno Three.js wypełniające całe tło */
 #bg {
     position: fixed;
     top: 0;
@@ -15,7 +80,6 @@ body {
     outline: none;
 }
 
-/* Nakładka startowa */
 #start-overlay {
     position: fixed;
     top: 0;
@@ -23,11 +87,12 @@ body {
     width: 100%;
     height: 100%;
     background-color: rgba(0, 0, 0, 0.8);
-    display: flex;
+    display: none; /* Domyślnie ukryty */
     justify-content: center;
     align-items: center;
     cursor: pointer;
     z-index: 100;
+    opacity: 0; /* Domyślnie przezroczysty */
     transition: opacity 0.5s ease;
 }
 
@@ -51,37 +116,30 @@ body {
     color: #ccc;
 }
 
-
-/* Kontener na nazwę modelu */
 #model-name-container {
     position: absolute;
     bottom: 10%;
     left: 50%;
     transform: translateX(-50%);
     text-align: center;
-    pointer-events: none; /* Pozwala klikać "przez" tekst */
+    pointer-events: none;
     width: 100%;
 }
 
-/* Styl nazwy modelu */
 #model-name {
     font-size: 3rem;
     font-weight: 300;
     letter-spacing: 4px;
     text-transform: uppercase;
-    
-    /* Stan początkowy animacji */
     opacity: 0;
     text-shadow: 0 0 15px rgba(255, 255, 255, 0);
     filter: blur(10px);
 }
 
-/* Klasa dodawana przez JS, aby uruchomić animację */
 #model-name.show {
     animation: fadeInGlow 1.5s ease-out forwards;
 }
 
-/* Animacja "wypalania" tekstu */
 @keyframes fadeInGlow {
     0% {
         opacity: 0;
@@ -100,8 +158,6 @@ body {
     }
 }
 
-
-/* Style strzałek nawigacyjnych */
 .nav-arrow {
     position: absolute;
     top: 50%;
@@ -115,7 +171,7 @@ body {
     align-items: center;
     cursor: pointer;
     transition: background-color 0.3s ease;
-    user-select: none; /* Zapobiega zaznaczaniu */
+    user-select: none;
 }
 
 .nav-arrow:hover {
@@ -135,7 +191,6 @@ body {
     height: 30px;
 }
 
-/* DODANE DLA INTERAKTYWNOŚCI */
 #bg:hover {
     cursor: grab;
 }

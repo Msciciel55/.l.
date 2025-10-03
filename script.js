@@ -1,6 +1,49 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
+// ========== EKRAN ŁADOWANIA ==========
+const loadingScreen = document.getElementById('loading-screen');
+const progressBar = document.getElementById('progress-bar');
+const progressText = document.getElementById('progress-text');
+const startOverlay = document.getElementById('start-overlay');
+
+const loadingManager = new THREE.LoadingManager();
+
+loadingManager.onProgress = (url, itemsLoaded, itemsTotal) => {
+    const progress = (itemsLoaded / itemsTotal) * 100;
+    progressBar.style.width = `${progress}%`;
+    progressText.textContent = `${Math.round(progress)}%`;
+};
+
+const hideLoadingScreen = () => {
+    loadingScreen.classList.add('hidden');
+    // Usuń ekran ładowania z DOM po zakończeniu animacji, aby nie przeszkadzał
+    setTimeout(() => {
+        loadingScreen.style.display = 'none';
+        
+        // Pokaż nakładkę startową
+        startOverlay.style.display = 'flex';
+        // Wymuś reflow, aby animacja opacity zadziałała poprawnie
+        void startOverlay.offsetHeight; 
+        startOverlay.style.opacity = '1';
+    }, 1000); // Czas musi pasować do transition w CSS
+};
+
+// Tworzymy dwie obietnice (Promise):
+// 1. Zakończenie ładowania wszystkich zasobów przez LoadingManager
+const resourcesLoaded = new Promise(resolve => {
+    loadingManager.onLoad = resolve;
+});
+
+// 2. Upłynięcie co najmniej 5 sekund
+const minTimePassed = new Promise(resolve => {
+    setTimeout(resolve, 1000);
+});
+
+// Czekaj na spełnienie obu warunków, zanim ukryjesz ekran ładowania
+Promise.all([resourcesLoaded, minTimePassed]).then(hideLoadingScreen);
+
+
 // ========== KONFIGURACJA KARUZELI ==========
 const modelsData = [
     { name: 'SLD_DEZERTER_M', path: 'models/1.glb', scale: 1 },
@@ -10,14 +53,13 @@ const modelsData = [
     { name: 'KM_BOOTLEG_LEATHER_ARCHER', path: 'models/5.glb', scale: 1 },
     { name: 'KM_BOOTLEG_LEATHER_H', path: 'models/6.glb', scale: 1 },
     { name: 'KM_BOOTLEG_STD_LEATHER', path: 'models/7.glb', scale: 1 },
-    { name: 'KM_BOOTLEG_STD_LEATHER_HEAVY', path: 'models/71.glb', scale: 1 },
+    { name: 'G4_BOOTLEG_RICH_JACKET', path: 'models/13.glb', scale: 1 },
     { name: 'KM_BOOTLEG_SOUTHARMOR', path: 'models/8.glb', scale: 1 },
     { name: 'KM_BOOTLEG_KNIGHT', path: 'models/9.glb', scale: 1 },
     { name: 'KM_BOOTELG_Q_JACKET', path: 'models/10.glb', scale: 1 },
     { name: 'KM_BOOTLEG_IRONSCALES', path: 'models/11.glb', scale: 1 },
     { name: 'KM_BOOTLEG_IRONSCALES_HEAVY', path: 'models/12.glb', scale: 1 },
     { name: 'G4_BOOTLEG_RICH_JACKET', path: 'models/13.glb', scale: 1 },
-    
 ];
 const circleRadius = 10;
 const rotationSpeed = 0.01;
@@ -62,7 +104,8 @@ videoCube.position.y = 5;
 scene.add(videoCube);
 
 // --- 2. Animowany Model ---
-const loader = new GLTFLoader();
+// Przekazujemy loadingManager do GLTFLoader, aby śledził postęp
+const loader = new GLTFLoader(loadingManager);
 let dancingModelMixer;
 
 loader.load(animatedModelPath, (gltf) => {
@@ -124,7 +167,6 @@ function setupAudio() {
     audioDataArray = new Uint8Array(bufferLength);
 }
 
-const startOverlay = document.getElementById('start-overlay');
 startOverlay.addEventListener('click', () => {
     startOverlay.style.opacity = '0';
     setTimeout(() => startOverlay.style.display = 'none', 500);
