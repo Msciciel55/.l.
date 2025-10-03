@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Przeglądarka Modeli 3D</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Płótno Three.js -->
+    <canvas id="bg"></canvas>
+
+    <!-- Nakładka startowa (do włączenia dźwięku) -->
+    <div id="start-overlay">
+        <div id="start-prompt">
+            <h1>Wciśnij, aby rozpocząć</h1>
+        </div>
+    </div>
+
+    <!-- Ukryty element wideo -->
+    <video id="video" loop style="display: none;" src="models/video.mp4" playsinline></video>
+
+    <!-- Interfejs użytkownika -->
+    <div id="model-name-container">
+        <h1 id="model-name"></h1>
+    </div>
+    <div class="nav-arrow" id="prev-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white">
+            <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+        </svg>
+    </div>
+    <div class="nav-arrow" id="next-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white">
+            <path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/>
+        </svg>
+    </div>
+
+    <!-- Importmap dla Three.js -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+    <script type="module" src="script.js"></script>
+</body>
+</html>

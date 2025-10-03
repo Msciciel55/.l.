@@ -1,0 +1,145 @@
+/* Podstawowy reset i styl body */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #111;
+    color: white;
+    overflow: hidden; /* Ukrywamy paski przewijania */
+}
+
+/* Płótno Three.js wypełniające całe tło */
+#bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    outline: none;
+}
+
+/* Nakładka startowa */
+#start-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 100;
+    transition: opacity 0.5s ease;
+}
+
+#start-prompt {
+    text-align: center;
+    border: 2px solid white;
+    padding: 40px 60px;
+    border-radius: 10px;
+}
+
+#start-prompt h1 {
+    margin: 0;
+    font-size: 2.5rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+#start-prompt p {
+    margin-top: 10px;
+    font-size: 1rem;
+    color: #ccc;
+}
+
+
+/* Kontener na nazwę modelu */
+#model-name-container {
+    position: absolute;
+    bottom: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    pointer-events: none; /* Pozwala klikać "przez" tekst */
+    width: 100%;
+}
+
+/* Styl nazwy modelu */
+#model-name {
+    font-size: 3rem;
+    font-weight: 300;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    
+    /* Stan początkowy animacji */
+    opacity: 0;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0);
+    filter: blur(10px);
+}
+
+/* Klasa dodawana przez JS, aby uruchomić animację */
+#model-name.show {
+    animation: fadeInGlow 1.5s ease-out forwards;
+}
+
+/* Animacja "wypalania" tekstu */
+@keyframes fadeInGlow {
+    0% {
+        opacity: 0;
+        filter: blur(10px);
+        text-shadow: 0 0 15px rgba(255, 255, 255, 0);
+    }
+    50% {
+        opacity: 0.8;
+        filter: blur(1px);
+        text-shadow: 0 0 25px rgba(255, 255, 255, 0.8);
+    }
+    100% {
+        opacity: 1;
+        filter: blur(0);
+        text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    }
+}
+
+
+/* Style strzałek nawigacyjnych */
+.nav-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 50px;
+    background-color: rgba(0, 0, 0, 0.3);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    user-select: none; /* Zapobiega zaznaczaniu */
+}
+
+.nav-arrow:hover {
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+#prev-btn {
+    left: 30px;
+}
+
+#next-btn {
+    right: 30px;
+}
+
+.nav-arrow svg {
+    width: 30px;
+    height: 30px;
+}
+
+/* DODANE DLA INTERAKTYWNOŚCI */
+#bg:hover {
+    cursor: grab;
+}
+
+#bg:active {
+    cursor: grabbing;
+}
